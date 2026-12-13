@@ -129,3 +129,7 @@ With a full JDK 11 or newer installed, use `./gradlew clean build` to build and 
 PoH Prayer Helper supports manual Prayer training with chapel altars and Phials. It does not automate clicks, move the mouse, reposition the camera, expand game click areas or guarantee a particular XP rate. Menu filtering has not received Plugin Hub approval.
 
 The screenshots show the plugin alongside other RuneLite overlays. XP trackers and other unrelated interface elements are not features of PoH Prayer Helper. All eight supplied screenshots are included at full resolution in [docs/images/full](docs/images/full); the images above use focused crops for readability. The GIF was converted from the supplied screen recording.
+
+## License
+
+BSD 2-Clause. See [LICENSE](LICENSE).
