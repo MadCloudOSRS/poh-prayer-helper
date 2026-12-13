@@ -20,6 +20,8 @@ import net.runelite.client.ui.overlay.OverlayManager;
 
 @PluginDescriptor(name="PoH Prayer Helper", description="PoH prayer markers, live offer indicator and Phials All key", tags={"prayer","poh","altar","phials"})
 public class PohPrayerPlugin extends Plugin {
+    private static final int RIMMINGTON_PORTAL_REGION = 11826;
+    private static final int PHIALS_TARGET_RANGE = 20;
     private static final Set<Integer> ALTARS = Set.of(
         ObjectID.POH_ALTAR_SARADOMIN_1,
         ObjectID.POH_ALTAR_ZAMORAK_1,
@@ -146,7 +148,10 @@ public class PohPrayerPlugin extends Plugin {
     @Subscribe(priority=-100) public void onPostMenuSort(PostMenuSort e) {
         if (client.isMenuOpen()) return;
         GameObject a=altar();
-        boolean altarOnly=a!=null && config.altarOnly() && selectedBones();
+        WorldView world=client.getTopLevelWorldView();
+        // A PoH chapel altar in an instanced house is required; a cached altar alone is insufficient.
+        boolean altarOnly=world!=null && world.isInstance() && a!=null
+            && a.getWorldView().getId()==world.getId() && config.altarOnly() && selectedBones();
         NPC phials=a==null && config.phialsOnly() && selectedNotedBones() ? nearbyPhials() : null;
         if (a==null && phials==null) return;
         MenuEntry[] old=client.getMenuEntries();
@@ -213,10 +218,15 @@ public class PohPrayerPlugin extends Plugin {
     private NPC nearbyPhials() {
         WorldView world=client.getTopLevelWorldView();
         Player player=client.getLocalPlayer();
-        if (world==null || player==null) return null;
-        NPC nearest=null; int distance=21;
+        if (world==null || world.isInstance() || player==null
+            || player.getWorldLocation().getPlane()!=0
+            || player.getWorldLocation().getRegionID()!=RIMMINGTON_PORTAL_REGION) return null;
+        NPC nearest=null; int distance=PHIALS_TARGET_RANGE+1;
         for (NPC n:world.npcs()) {
-            if (!PrayerRules.clean(n.getName()).equals("phials")) continue;
+            if (!PrayerRules.clean(n.getName()).equals("phials")
+                || n.getWorldView().getId()!=world.getId()
+                || n.getWorldLocation().getPlane()!=0
+                || n.getWorldLocation().getRegionID()!=RIMMINGTON_PORTAL_REGION) continue;
             int d=n.getWorldLocation().distanceTo(player.getWorldLocation());
             if (d<distance) { nearest=n; distance=d; }
         }

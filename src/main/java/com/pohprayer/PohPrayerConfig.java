@@ -33,10 +33,10 @@ public interface PohPrayerConfig extends Config {
     @Range(min=-400,max=400)
     @ConfigItem(keyName="offsetY", name="Indicator Y offset", description="Vertical offset relative to the bottom of the inventory", position=11)
     default int offsetY() { return 0; }
-    @ConfigItem(keyName="phialsOnly", name="Notes target Phials only", description="Outside a house, filter non-player targets to nearby Phials while noted bones are selected; player options remain", position=12)
+    @ConfigItem(keyName="phialsOnly", name="Notes target Phials only", description="Only outside houses in the Rimmington portal area, within 20 tiles of Phials, while noted bones are selected; Cancel and interface controls remain", position=12)
     default boolean phialsOnly() { return true; }
     @ConfigItem(keyName="highlightBone", name="Highlight closest bottom bone", description="Mark the unnoted bone on the lowest occupied inventory row closest to the Offer indicator", position=13)
     default boolean highlightBone() { return true; }
-    @ConfigItem(keyName="altarOnly", name="Bones target altar only", description="Near the chapel altar, filter non-player targets to that altar while unnoted bones are selected; player options remain", position=14)
+    @ConfigItem(keyName="altarOnly", name="Bones target altar only", description="Only inside a PoH near a supported chapel altar, while unnoted bones are selected; Cancel and interface controls remain", position=14)
     default boolean altarOnly() { return true; }
 }

@@ -5,7 +5,7 @@ repositories {
 }
 def runeLiteVersion = findProperty('runeLiteVersion') ?: 'latest.release'
 group = 'com.pohprayer'
-version = '0.1.4-alpha'
+version = '1.0.1'
 dependencies {
     compileOnly "net.runelite:client:${runeLiteVersion}"
     testImplementation "net.runelite:client:${runeLiteVersion}"

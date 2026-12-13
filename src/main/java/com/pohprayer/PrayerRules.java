@@ -19,23 +19,6 @@ final class PrayerRules {
             || a == MenuAction.WIDGET_TARGET_ON_GAME_OBJECT || a == MenuAction.ITEM_USE_ON_GAME_OBJECT;
     }
     static boolean outsideWorldOrItemTarget(MenuAction a) {
-        // Bone selection must never hide player interactions, including Use/Cast.
-        switch (a) {
-            case ITEM_USE_ON_PLAYER:
-            case WIDGET_TARGET_ON_PLAYER:
-            case PLAYER_FIRST_OPTION:
-            case PLAYER_SECOND_OPTION:
-            case PLAYER_THIRD_OPTION:
-            case PLAYER_FOURTH_OPTION:
-            case PLAYER_FIFTH_OPTION:
-            case PLAYER_SIXTH_OPTION:
-            case PLAYER_SEVENTH_OPTION:
-            case PLAYER_EIGHTH_OPTION:
-            case RUNELITE_PLAYER:
-                return false;
-            default:
-                break;
-        }
         int id=a.getId();
         return (id>=1 && id<=23) || (id>=44 && id<=53) || (id>=63 && id<=67)
             || id==58 || id==60 || (id>=1001 && id<=1004) || id==1013;

@@ -54,13 +54,15 @@ The remap is limited to the recognised Phials exchange dialogue after your inter
 
 ### Keep Use menus focused
 
-With **noted bones** selected near Phials, non-player world or item targets are restricted to **Use … bones → Phials**. With **unnoted bones** selected near the chapel altar, they are restricted to **Use … bones → Altar**.
+With **Notes target Phials only** enabled and **noted bones** selected, world or item targets are restricted to **Use … bones → Phials** only outside a house, on the ground level in the Rimmington portal area, and within **20 tiles of Phials**. The player and Phials must both be in that area; instanced scenes are excluded.
+
+With **Bones target altar only** enabled and **unnoted bones** selected, targets are restricted to **Use … bones → Altar** only inside a PoH, within **12 tiles of a supported chapel altar**, with building mode off. This requires an instanced house scene and a supported PoH altar in the same world view.
 
 ![The focused Phials context menu contains Use Dragon bones to Phials and Cancel](docs/images/phials-menu.png)
 
-Pet/NPC, unrelated object and item targets are filtered out while the relevant selection is active. All player options, including Use/Cast, remain available in their original order. **Cancel** remains available, along with ordinary interface controls. If the correct target is not under your pointer, the plugin does not invent an action or redirect the click: cancel the selection or move to the real target.
+Player, pet/NPC, unrelated object and item targets are filtered out while the relevant selection is active. **Cancel** remains available, along with ordinary interface controls. If the correct target is not under your pointer, the plugin does not invent an action or redirect the click: cancel the selection or move to the real target.
 
-The altar and Phials target filters can be switched off independently. Cancelling the selection restores the normal targeting behaviour.
+The altar and Phials target filters can be switched off independently. Cancelling the selection or leaving the relevant location/range stops the selection-dependent target filter.
 
 ### Align the camera before selecting a bone
 
@@ -112,9 +114,9 @@ These features apply around supported chapel altars, not every altar in the game
 | **Indicator size** | Square width and height in canvas pixels | 64 |
 | **Indicator X offset** | Adjust horizontal placement | 36 |
 | **Indicator Y offset** | Adjust vertical placement | 0 |
-| **Notes target Phials only** | Restrict noted-bone targets near Phials | On |
+| **Notes target Phials only** | Restrict noted-bone targets only outside houses in the Rimmington portal area, within 20 tiles of Phials | On |
 | **Highlight closest bottom bone** | Mark the recommended unnoted bone | On |
-| **Bones target altar only** | Restrict unnoted-bone targets near the altar | On |
+| **Bones target altar only** | Restrict unnoted-bone targets only inside a PoH, near a supported chapel altar | On |
 
 ## Installation
 

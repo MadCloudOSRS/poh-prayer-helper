@@ -24,10 +24,10 @@ public class PhialsTargetFilterTest {
     @Test public void groundItemsCannotBeTargeted() {
         assertTrue(removed(MenuAction.WIDGET_TARGET_ON_GROUND_ITEM,"Use",-1,125));
     }
-    @Test public void everyPlayerActionRemainsAvailable() {
+    @Test public void nativePlayerActionsAreRemoved() {
         for (MenuAction action:MenuAction.values()) {
-            if (action.name().contains("PLAYER")) {
-                assertFalse(action.name(),removed(action,"Player action",-1,125));
+            if (action.name().contains("PLAYER") && action!=MenuAction.RUNELITE_PLAYER) {
+                assertTrue(action.name(),removed(action,"Player action",-1,125));
             }
         }
     }

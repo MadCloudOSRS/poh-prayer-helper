@@ -19,11 +19,13 @@ public class OfferTargetTest {
         }));
     }
     static final class Fixture {
-        final Map<String,Object> cm=new HashMap<>(), mm=new HashMap<>(), im=new HashMap<>();
+        final Map<String,Object> cm=new HashMap<>(), mm=new HashMap<>(), im=new HashMap<>(), wm=new HashMap<>();
         final PohPrayerPlugin plugin=new PohPrayerPlugin();
         Fixture() throws Exception {
             WorldPoint position=new WorldPoint(3200,3200,0);
-            WorldView world=stub(WorldView.class,Map.of("getId",-1));
+            wm.put("getId",-1);wm.put("isInstance",true);
+            WorldView world=stub(WorldView.class,wm);
+            cm.put("getTopLevelWorldView",world);
             GameObject altar=stub(GameObject.class,Map.of("getId",13197,"getWorldLocation",position,"getWorldView",world,
                 "getSceneMinLocation",new Point(35,38),"getSceneMaxLocation",new Point(36,38)));
             Player player=stub(Player.class,Map.of("getWorldLocation",position));

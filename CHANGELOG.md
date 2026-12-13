@@ -1,3 +1,10 @@
+# 1.0.1
+
+- Restore player-target filtering for the Notes target Phials only and Bones target altar only settings.
+- Limit the Phials filter to the non-instanced, ground-level Rimmington portal area within 20 tiles of Phials, with noted bones selected.
+- Limit the altar target filter to a PoH instance near a supported chapel altar, with building mode off and unnoted bones selected.
+- Update setting descriptions and documentation to describe these limits.
+
 # 0.1.4-alpha
 
 - Preserve all native and RuneLite player menu options during both bone-target filters, including item Use and spell/widget targets.
