@@ -1,4 +1,4 @@
-package com.cloudshift.pohprayer;
+package com.pohprayer;
 
 import java.awt.Rectangle;
 import java.lang.reflect.Proxy;

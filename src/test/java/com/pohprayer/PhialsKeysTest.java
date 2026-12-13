@@ -1,4 +1,4 @@
-package com.cloudshift.pohprayer;
+package com.pohprayer;
 
 import java.awt.Canvas;
 import java.awt.event.KeyEvent;

@@ -1,4 +1,4 @@
-package com.cloudshift.pohprayer;
+package com.pohprayer;
 
 import com.google.inject.Provides;
 import java.awt.Point;

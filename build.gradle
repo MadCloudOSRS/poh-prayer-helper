@@ -4,7 +4,7 @@ repositories {
     mavenCentral()
 }
 def runeLiteVersion = findProperty('runeLiteVersion') ?: 'latest.release'
-group = 'com.cloudshift'
+group = 'com.pohprayer'
 version = '0.1.4-alpha'
 dependencies {
     compileOnly "net.runelite:client:${runeLiteVersion}"
@@ -14,7 +14,7 @@ dependencies {
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release.set(11) }
 tasks.register('run', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.cloudshift.pohprayer.PohPrayerLauncher'
+    mainClass = 'com.pohprayer.PohPrayerLauncher'
     jvmArgs '-ea', '--add-opens=java.base/java.net=ALL-UNNAMED', '--add-opens=java.base/java.io=ALL-UNNAMED'
     if (System.getProperty('os.name').toLowerCase().contains('mac')) {
         jvmArgs '--add-opens=java.desktop/com.apple.eawt=ALL-UNNAMED'
@@ -29,7 +29,7 @@ tasks.register('launcherJar', Jar) {
     from(sourceSets.test.output) { include '**/PohPrayerLauncher.class' }
     from { configurations.testRuntimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
     exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/INDEX.LIST', '**/module-info.class'
-    manifest { attributes 'Main-Class': 'com.cloudshift.pohprayer.PohPrayerLauncher', 'Multi-Release': 'true', 'Add-Opens': 'java.base/java.net java.base/java.io java.desktop/com.apple.eawt' }
+    manifest { attributes 'Main-Class': 'com.pohprayer.PohPrayerLauncher', 'Multi-Release': 'true', 'Add-Opens': 'java.base/java.net java.base/java.io java.desktop/com.apple.eawt' }
 }
 
 tasks.named('processResources') { from('runelite-plugin.properties') }

@@ -1,4 +1,4 @@
-package com.cloudshift.pohprayer;
+package com.pohprayer;
 
 import java.awt.event.KeyEvent;
 import javax.inject.Inject;

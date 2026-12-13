@@ -1,4 +1,4 @@
-package com.cloudshift.pohprayer;
+package com.pohprayer;
 
 import net.runelite.api.MenuAction;
 import org.junit.Test;
