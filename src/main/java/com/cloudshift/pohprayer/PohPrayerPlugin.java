@@ -9,7 +9,7 @@ import net.runelite.api.events.*;
 import net.runelite.api.gameval.ObjectID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.api.widgets.Widget;
-import net.runelite.api.widgets.WidgetInfo;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -225,7 +225,7 @@ public class PohPrayerPlugin extends Plugin {
     @Subscribe public void onMenuOptionClicked(MenuOptionClicked e) {
         if (e.getMenuAction()==MenuAction.WIDGET_TARGET
             && PrayerRules.clean(e.getMenuOption()).equals("use")
-            && (e.getParam1() >>> 16)==(WidgetInfo.INVENTORY.getId() >>> 16)) {
+            && (e.getParam1() >>> 16)==(InterfaceID.Inventory.ITEMS >>> 16)) {
             selectedItemId=e.getItemId();
         }
         NPC npc=e.getMenuEntry().getNpc();
@@ -240,7 +240,7 @@ public class PohPrayerPlugin extends Plugin {
     private void updateExchange() {
         exchangeReady=false;
         if (!config.remap() || client.getGameState()!=GameState.LOGGED_IN || client.getTickCount()>phialsUntil) return;
-        Widget options=client.getWidget(WidgetInfo.DIALOG_OPTION_OPTIONS);
+        Widget options=client.getWidget(InterfaceID.Chatmenu.OPTIONS);
         if (options==null || options.isHidden()) {
             if (sawExchange) { phialsUntil=-1; sawExchange=false; }
             return;

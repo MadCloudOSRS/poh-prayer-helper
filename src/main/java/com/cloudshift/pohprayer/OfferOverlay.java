@@ -6,7 +6,7 @@ import javax.inject.Inject;
 import net.runelite.api.Client;
 import net.runelite.api.GameObject;
 import net.runelite.api.widgets.Widget;
-import net.runelite.api.widgets.WidgetInfo;
+import net.runelite.api.gameval.InterfaceID;
 import net.runelite.client.ui.overlay.*;
 
 final class OfferOverlay extends Overlay {
@@ -20,7 +20,7 @@ final class OfferOverlay extends Overlay {
     @Override public Dimension render(Graphics2D graphics) {
         if (!config.offerBox() || client.getLocalPlayer()==null || client.getTopLevelWorldView()==null) return null;
         GameObject altar=plugin.altar();
-        Widget inv=client.getWidget(WidgetInfo.INVENTORY);
+        Widget inv=client.getWidget(InterfaceID.Inventory.ITEMS);
         if (altar==null || inv==null || inv.isHidden()) return null;
         Rectangle b=PrayerRules.offerBox(inv.getBounds(),new Rectangle(client.getViewportXOffset(),client.getViewportYOffset(),
             client.getViewportWidth(),client.getViewportHeight()),client.getCanvasWidth(),client.getCanvasHeight(),
@@ -32,7 +32,7 @@ final class OfferOverlay extends Overlay {
         if (clickbox!=null) {
             Area visible=new Area(clickbox);
             visible.subtract(new Area(inv.getBounds()));
-            Widget chat=client.getWidget(WidgetInfo.CHATBOX);
+            Widget chat=client.getWidget(InterfaceID.Chatbox.CHATAREA);
             if (chat!=null && !chat.isHidden()) visible.subtract(new Area(chat.getBounds()));
             clickbox=visible;
         }
